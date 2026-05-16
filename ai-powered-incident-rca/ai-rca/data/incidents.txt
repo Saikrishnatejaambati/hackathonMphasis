@@ -1,0 +1,22 @@
+=== INCIDENT ===
+incident_type: payment_failure
+
+12:01 DB CPU usage reached 98%
+12:02 PaymentService timeout connecting to DB
+12:03 Connection pool exhausted
+12:04 Payment API returned 500
+
+=== INCIDENT ===
+incident_type: inventory_failure
+
+13:01 Memory usage exceeded 90%
+13:02 GC overhead limit exceeded
+13:03 Pod restarted multiple times
+13:04 Inventory APIs unavailable
+
+=== INCIDENT ===
+incident_type: kafka_failure
+
+14:01 Kafka broker unavailable
+14:02 Consumer lag increased
+14:03 Notification service timeout

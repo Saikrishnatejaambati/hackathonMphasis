@@ -1,0 +1,87 @@
+                         ┌──────────────────────────┐
+                         │        USER/API          │
+                         │  POST /analyze           │
+                         │  Query: "payment outage" │
+                         └────────────┬─────────────┘
+                                      │
+                                      v
+                         ┌──────────────────────────┐
+                         │      FastAPI Layer       │
+                         │        main.py           │
+                         └────────────┬─────────────┘
+                                      │
+                                      v
+                    ┌─────────────────────────────────┐
+                    │        LangGraph Engine         │
+                    │ Stateful Multi-Agent Workflow   │
+                    └────────────┬────────────────────┘
+                                 │
+      ┌──────────────────────────┼──────────────────────────┐
+      │                          │                          │
+      v                          v                          v
+
+┌────────────────┐   ┌────────────────┐      ┌────────────────┐
+│   Log Agent    │   │ Metrics Agent  │      │  Alert Agent   │
+│----------------│   │----------------│      │----------------│
+│ Retrieves logs │   │ Retrieves infra│      │ Retrieves alert│
+│ using semantic │   │ metrics using  │      │ data using     │
+│ similarity     │   │ vector search  │      │ vector search  │
+└───────┬────────┘   └───────┬────────┘      └───────┬────────┘
+        │                    │                        │
+        │                    │                        │
+        ▼                    ▼                        ▼
+
+ ┌──────────────┐     ┌──────────────┐      ┌──────────────┐
+ │  logs_db     │     │ metrics_db   │      │ alerts_db    │
+ │ (Chroma DB)  │     │ (Chroma DB)  │      │ (Chroma DB)  │
+ └──────┬───────┘     └──────┬───────┘      └──────┬───────┘
+        │                    │                        │
+        ▼                    ▼                        ▼
+
+ ┌──────────────┐     ┌──────────────┐      ┌──────────────┐
+ │ Embeddings   │     │ Embeddings   │      │ Embeddings   │
+ │ MiniLM-L6-v2 │     │ MiniLM-L6-v2 │      │ MiniLM-L6-v2 │
+ └──────────────┘     └──────────────┘      └──────────────┘
+
+
+      └──────────────────────────┬──────────────────────────┘
+                                 │
+                                 ▼
+
+                    ┌──────────────────────────┐
+                    │        RCA Agent         │
+                    │--------------------------│
+                    │ Correlates:              │
+                    │ - Logs                   │
+                    │ - Metrics                │
+                    │ - Alerts                 │
+                    │                          │
+                    │ Performs root cause      │
+                    │ reasoning using LLM      │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+
+                    ┌──────────────────────────┐
+                    │      Groq LLM API        │
+                    │ llama-3.1-8b-instant     │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+
+                    ┌──────────────────────────┐
+                    │      Summary Agent       │
+                    │--------------------------│
+                    │ Generates executive RCA  │
+                    │ summary + remediation    │
+                    └────────────┬─────────────┘
+                                 │
+                                 ▼
+
+                    ┌──────────────────────────┐
+                    │     Final JSON Output    │
+                    │--------------------------│
+                    │ Root Cause               │
+                    │ Impact                   │
+                    │ Recommendations          │
+                    └──────────────────────────┘

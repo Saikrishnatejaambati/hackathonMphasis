@@ -1,0 +1,21 @@
+=== METRICS ===
+incident_type: payment_failure
+
+DB CPU usage: 98%
+Connection pool utilization: 95%
+API latency: 5s
+Error rate increased by 75%
+
+=== METRICS ===
+incident_type: inventory_failure
+
+Memory usage: 92%
+GC pause time increased
+Pod restart count: 7
+
+=== METRICS ===
+incident_type: kafka_failure
+
+Consumer lag increased
+Broker network latency: 4s
+Message throughput dropped

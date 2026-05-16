@@ -1,0 +1,18 @@
+=== ALERT ===
+incident_type: payment_failure
+
+CRITICAL: Payment API Failure
+WARNING: DB Latency Increased
+SEVERE: Connection Pool Exhausted
+
+=== ALERT ===
+incident_type: inventory_failure
+
+WARNING: High Memory Usage
+CRITICAL: Pod Restart Loop
+
+=== ALERT ===
+incident_type: kafka_failure
+
+CRITICAL: Kafka Broker Unavailable
+WARNING: Consumer Lag Increased
