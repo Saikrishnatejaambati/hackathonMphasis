@@ -1,9 +1,8 @@
-package com.example.rca.service;
+package com.example.demo;
 
-import com.example.rca.model.IncidentRequest;
-import com.example.rca.model.PythonRCAResponse;
 import org.springframework.http.*;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.client.RestTemplate;
 
 @Service
@@ -15,7 +14,7 @@ public class PythonAIService {
     private static final String PYTHON_API =
             "http://localhost:8000/analyze";
 
-    public PythonRCAResponse analyzeIncident(
+    public ResponseEntity<String> analyzeIncident(
             String query
     ) {
 
@@ -37,14 +36,18 @@ public class PythonAIService {
                         headers
                 );
 
-        ResponseEntity<PythonRCAResponse> response =
-                restTemplate.exchange(
+        try {
+            return restTemplate.exchange(
                         PYTHON_API,
                         HttpMethod.POST,
                         entity,
-                        PythonRCAResponse.class
+                        String.class
                 );
-
-        return response.getBody();
+        } catch (RestClientResponseException ex) {
+            return ResponseEntity
+                    .status(ex.getStatusCode())
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(ex.getResponseBodyAsString());
+        }
     }
 }

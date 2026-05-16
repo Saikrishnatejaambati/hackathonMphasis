@@ -1,9 +1,9 @@
-package com.example.rca.model;
+package com.example.demo;
 
 import lombok.Data;
 
 @Data
 public class PythonRCAResponse {
 
-    private String analysis;
+    private String summary;
 }

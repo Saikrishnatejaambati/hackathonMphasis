@@ -1,4 +1,4 @@
-package com.example.rca.model;
+package com.example.demo;
 
 import lombok.Data;
 
